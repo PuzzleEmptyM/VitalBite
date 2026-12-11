@@ -1,6 +1,7 @@
 import "@/app/global.css";
 import { Metadata } from "next";
 import { SessionProvider } from "next-auth/react";
+import { Analytics } from "@vercel/analytics/next";
 
 export const metadata: Metadata = {
   title: "Vital Bite | Simple Food for Complex Needs",
@@ -27,6 +28,7 @@ export default function RootLayout({ children }: Props) {
       </head>
       <body className={`antialiased bg-[#ffff] text-black`}>
         <SessionProvider>{children}</SessionProvider>
+        <Analytics />
       </body>
     </html>
   );
